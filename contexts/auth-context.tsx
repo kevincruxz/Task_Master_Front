@@ -13,6 +13,7 @@ interface User {
 interface AuthContextType {
   user: User | null
   login: (email: string, password: string) => Promise<boolean>
+  register: (email: string, password: string, name: string) => Promise<boolean>
   logout: () => void
   isLoading: boolean
   error: string | null
@@ -60,6 +61,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const response = await apiService.login({ email, password })
 
+      if (!response.token || !response.user) {
+        setError("Usuario o contraseña incorrectos")
+        return false
+      }
+
       // Store token and user data
       localStorage.setItem("authToken", response.token)
       localStorage.setItem("userData", JSON.stringify(response.user))
@@ -75,6 +81,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
+  const register = async (email: string, password: string, nombre: string): Promise<boolean> => {
+    try {
+      setIsLoading(true)
+      setError(null)
+
+      const response = await apiService.register({ email, password, nombre })
+
+      // Store token and user data
+      localStorage.setItem("authToken", response.token)
+      localStorage.setItem("userData", JSON.stringify(response.user))
+      setUser(response.user)
+      return true
+    } catch (error) {
+      console.error("Registration failed:", error)
+      const apiError = error as ApiError
+      setError(apiError.message || "Error al registrar usuario")
+      return false
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   const logout = () => {
     localStorage.removeItem("authToken")
     localStorage.removeItem("userData")
@@ -82,7 +110,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setError(null)
   }
 
-  return <AuthContext.Provider value={{ user, login, logout, isLoading, error }}>{children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={{ user, login, register, logout, isLoading, error }}>{children}</AuthContext.Provider>
+  )
 }
 
 export function useAuth() {

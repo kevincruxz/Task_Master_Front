@@ -34,7 +34,7 @@ interface LoginResponse {
 interface RegisterRequest {
   email: string
   password: string
-  name: string
+  nombre: string
 }
 
 // Task API Types
@@ -96,7 +96,7 @@ class ApiService {
 
   // Authentication Methods
   async login(credentials: LoginRequest): Promise<LoginResponse> {
-    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    const response = await fetch(`${API_BASE_URL}/login`, {
       method: "POST",
       headers: this.getHeaders(false),
       body: JSON.stringify(credentials),
@@ -106,11 +106,13 @@ class ApiService {
   }
 
   async register(userData: RegisterRequest): Promise<LoginResponse> {
-    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+    const response = await fetch(`${API_BASE_URL}/register`, {
       method: "POST",
       headers: this.getHeaders(false),
       body: JSON.stringify(userData),
     })
+
+    console.log("Register response:", response)
 
     return this.handleResponse<LoginResponse>(response)
   }
@@ -142,6 +144,8 @@ class ApiService {
   }
 
   // Task Management Methods
+
+  /*
   async getTasks(): Promise<TaskResponse[]> {
     const response = await fetch(`${API_BASE_URL}/tasks`, {
       method: "GET",
@@ -150,6 +154,7 @@ class ApiService {
 
     return this.handleResponse<TaskResponse[]>(response)
   }
+  */
 
   async getTask(id: string): Promise<TaskResponse> {
     const response = await fetch(`${API_BASE_URL}/tasks/${id}`, {

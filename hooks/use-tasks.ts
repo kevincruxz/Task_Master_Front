@@ -27,6 +27,7 @@ export function useTasks() {
   const [error, setError] = useState<string | null>(null)
 
   // Fetch all tasks
+  /*
   const fetchTasks = async () => {
     try {
       setIsLoading(true)
@@ -42,6 +43,7 @@ export function useTasks() {
       setIsLoading(false)
     }
   }
+    */
 
   // Create new task
   const createTask = async (taskData: CreateTaskApiRequest): Promise<Task | null> => {
@@ -111,14 +113,14 @@ export function useTasks() {
 
   // Load tasks on mount
   useEffect(() => {
-    fetchTasks()
+    // fetchTasks()
   }, [])
 
   return {
     tasks,
     isLoading,
     error,
-    fetchTasks,
+    // fetchTasks,
     createTask,
     updateTask,
     deleteTask,
