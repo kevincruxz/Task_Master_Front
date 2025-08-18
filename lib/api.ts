@@ -51,12 +51,14 @@ interface TaskResponse {
 interface CreateTaskApiRequest {
   title: string
   description: string
+  userId: string
 }
 
 interface UpdateTaskApiRequest {
   title?: string
   description?: string
   completed?: boolean
+  userId?: string
 }
 
 class ApiService {
@@ -145,7 +147,6 @@ class ApiService {
 
   // Task Management Methods
 
-  /*
   async getTasks(): Promise<TaskResponse[]> {
     const response = await fetch(`${API_BASE_URL}/tasks`, {
       method: "GET",
@@ -154,7 +155,6 @@ class ApiService {
 
     return this.handleResponse<TaskResponse[]>(response)
   }
-  */
 
   async getTask(id: string): Promise<TaskResponse> {
     const response = await fetch(`${API_BASE_URL}/tasks/${id}`, {
@@ -166,7 +166,7 @@ class ApiService {
   }
 
   async createTask(task: CreateTaskApiRequest): Promise<TaskResponse> {
-    const response = await fetch(`${API_BASE_URL}/tasks`, {
+    const response = await fetch(`${API_BASE_URL}/tasks/create-task`, {
       method: "POST",
       headers: this.getHeaders(),
       body: JSON.stringify(task),
@@ -176,7 +176,7 @@ class ApiService {
   }
 
   async updateTask(id: string, updates: UpdateTaskApiRequest): Promise<TaskResponse> {
-    const response = await fetch(`${API_BASE_URL}/tasks/${id}`, {
+    const response = await fetch(`${API_BASE_URL}/complete-task/${id}`, {
       method: "PUT",
       headers: this.getHeaders(),
       body: JSON.stringify(updates),
@@ -186,7 +186,7 @@ class ApiService {
   }
 
   async deleteTask(id: string): Promise<void> {
-    const response = await fetch(`${API_BASE_URL}/tasks/${id}`, {
+    const response = await fetch(`${API_BASE_URL}/delete-task/${id}`, {
       method: "DELETE",
       headers: this.getHeaders(),
     })

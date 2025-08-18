@@ -29,14 +29,12 @@ export default function DashboardPage() {
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [deletingTask, setDeletingTask] = useState<Task | null>(null)
 
-  /*
   useEffect(() => {
     if (!authLoading && !user) {
       router.push("/")
       return
     }
   }, [user, authLoading, router])
-  */
 
   const handleToggleComplete = async (taskId: string) => {
     await toggleTaskComplete(taskId)
@@ -65,11 +63,13 @@ export default function DashboardPage() {
       await updateTask(data.id, {
         title: data.title,
         description: data.description,
+        userId: user.id,
       })
     } else {
       await createTask({
         title: data.title,
         description: data.description,
+        userId: user.id,
       })
     }
   }
@@ -86,11 +86,10 @@ export default function DashboardPage() {
     )
   }
 
-  /*
   if (!user) {
     return null // Will redirect to login
   }
-*/
+
   return (
     <div className="min-h-screen bg-background">
       <DashboardHeader onCreateTask={handleCreateTask} />
