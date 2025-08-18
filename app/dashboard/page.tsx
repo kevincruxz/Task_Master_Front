@@ -63,14 +63,18 @@ export default function DashboardPage() {
       await updateTask(data.id, {
         title: data.title,
         description: data.description,
-        userId: user.id,
+        userId: user?.id,
       })
     } else {
-      await createTask({
-        title: data.title,
-        description: data.description,
-        userId: user.id,
-      })
+      if (user) {
+        await createTask({
+          title: data.title,
+          description: data.description,
+          userId: user.id,
+        });
+      } else {
+        console.log("User is not logged in");
+      }
     }
   }
 
