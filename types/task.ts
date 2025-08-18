@@ -11,7 +11,6 @@ export interface Task {
 export interface CreateTaskRequest {
   title: string
   description: string
-  userId: string
 }
 
 export interface UpdateTaskRequest {
