@@ -1,6 +1,6 @@
 // API Configuration and Service Layer for .NET Backend Integration
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7001/api"
+const API_BASE_URL = "https://taskmanager20250818102257-dcetgjcne7h2gvfq.canadacentral-01.azurewebsites.net/"
 
 // API Response Types
 interface ApiResponse<T> {
